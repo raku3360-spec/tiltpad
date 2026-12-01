@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#070a16">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="TiltPad">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="icon" href="icons/icon-192.png">
+<title>TiltPad</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="play">
+<canvas id="stage"></canvas>
+
+<header id="bar">
+  <div class="brand">TILTPAD</div>
+  <div id="status"></div>
+  <button id="modeBtn" aria-label="モード切替">
+    <span class="ring"></span><span id="modeLabel">長押しで編集</span>
+  </button>
+</header>
+
+<section id="readout">
+  <div id="chordName">—</div>
+  <div id="chordNotes"></div>
+</section>
+
+<section id="start">
+  <div class="card">
+    <h1>TiltPad</h1>
+    <p>傾けてコードを選び、振って鳴らします。<br>画面には触れずに演奏できます。</p>
+    <button id="startBtn">センサーを許可して始める</button>
+    <p id="startMsg" class="msg"></p>
+  </div>
+</section>
+
+<section id="editor" aria-hidden="true">
+  <div class="sheet">
+    <div class="sheetHead">
+      <h2>編集</h2>
+      <button id="doneBtn">演奏に戻る</button>
+    </div>
+    <div id="editBody"></div>
+  </div>
+</section>
+
+<script src="app.js"></script>
+</body>
+</html>
