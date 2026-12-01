@@ -277,14 +277,17 @@ function refreshReadout(){
 }
 $('startBtn').addEventListener('click', async ()=>{
   const msg = $('startMsg'); msg.textContent='';
-  try{ initAudio(); await ctx.resume(); }catch(e){ msg.textContent='オーディオを開始できませんでした。'; return; }
+  // iOS: requestPermission はタップ直後（awaitより前）に同期的に呼ぶ必要がある
   const reqs = [];
-  if(typeof DeviceMotionEvent!=='undefined' && typeof DeviceMotionEvent.requestPermission==='function') reqs.push(DeviceMotionEvent.requestPermission());
-  if(typeof DeviceOrientationEvent!=='undefined' && typeof DeviceOrientationEvent.requestPermission==='function') reqs.push(DeviceOrientationEvent.requestPermission());
+  try{
+    if(typeof DeviceMotionEvent!=='undefined' && typeof DeviceMotionEvent.requestPermission==='function') reqs.push(DeviceMotionEvent.requestPermission());
+    if(typeof DeviceOrientationEvent!=='undefined' && typeof DeviceOrientationEvent.requestPermission==='function') reqs.push(DeviceOrientationEvent.requestPermission());
+  }catch(e){ msg.textContent='許可の要求に失敗: '+e.message; return; }
+  try{ initAudio(); ctx.resume(); }catch(e){}
   try{
     const res = await Promise.all(reqs);
-    if(res.some(r=>r!=='granted')){ msg.textContent='センサーが拒否されました。Safariの設定 > 詳細 > Webサイトデータ を消去するか、ページを再読み込みしてもう一度許可してください。'; return; }
-  }catch(e){ msg.textContent='許可を要求できませんでした。HTTPSで開いているか確認してください。'; return; }
+    if(res.some(r=>r!=='granted')){ msg.textContent='センサーが拒否されています。iPhoneは Safariを完全に終了して開き直すか、設定 > Safari > 詳細 > Webサイトデータ からこのサイトを削除して、もう一度お試しください。ホーム画面アプリなら一度削除して追加し直してください。'; return; }
+  }catch(e){ msg.textContent='許可を要求できませんでした（'+(e&&e.name||'error')+'）。ページを再読み込みして、もう一度ボタンをタップしてください。'; return; }
   addEventListener('deviceorientation', onOrient, true);
   addEventListener('devicemotion', onMotion, true);
   $('start').classList.add('hide');
